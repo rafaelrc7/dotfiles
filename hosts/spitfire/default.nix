@@ -15,6 +15,7 @@ let
         "libvirtd"
         "plugdev"
         "podman"
+        "tss"
         "wheel"
       ];
     };

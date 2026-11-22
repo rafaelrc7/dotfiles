@@ -22,6 +22,7 @@
   ++ (with nixosModules; [
     cryptswap
     systemd-boot
+    tpm
     zswap
 
     java
