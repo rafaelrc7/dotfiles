@@ -10,6 +10,8 @@ require("conform").setup {
 		css = { "prettier" },
 		scss = { "prettier" },
 
+		tex = { "trim_whitespace", lsp_format = "never" },
+
 		["_"] = { "trim_whitespace", lsp_format = "last" },
 	},
 	default_format_opts = {
@@ -27,7 +29,23 @@ require("conform").setup {
 	end,
 }
 
-vim.opt.formatexpr = "v:lua.require'conform'.formatexpr()"
+_G.conform_formatexpr = function()
+	if vim.bo.filetype == "tex" then return 1 end
+
+	local conform = require "conform"
+	local formatters, lsp = conform.list_formatters_to_run()
+
+	-- Formatting whitespace alone should not override gq.
+	local has_formatter = vim.iter(formatters):any(function(formatter) return formatter.name ~= "trim_whitespace" end)
+
+	if not has_formatter and not lsp then
+		return 1 -- Fall back to Neovim's internal formatter.
+	end
+
+	return conform.formatexpr()
+end
+
+vim.opt.formatexpr = "v:lua.conform_formatexpr()"
 
 -- Keymaps
 vim.keymap.set(
