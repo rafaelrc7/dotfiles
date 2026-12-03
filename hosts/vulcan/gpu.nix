@@ -23,7 +23,7 @@
     systemPackages = with pkgs; [
       libva-utils
       mesa-demos
-      nvtopPackages.nvidia
+      nvtop
       egl-wayland
     ];
   };

@@ -25,6 +25,5 @@
 
   hardware.sane = {
     enable = true;
-    extraBackends = [ pkgs.epson-escpr ];
   };
 }
