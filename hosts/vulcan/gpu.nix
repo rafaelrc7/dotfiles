@@ -29,4 +29,6 @@
   };
 
   services.ollama.package = pkgs.ollama-cuda;
+
+  nixpkgs.config.cudaSupport = true;
 }
