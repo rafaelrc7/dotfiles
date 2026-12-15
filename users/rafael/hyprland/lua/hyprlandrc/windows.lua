@@ -103,3 +103,9 @@ hl.window_rule {
 	match = { workspace = "n[s:special:screen-record]" },
 	float = true,
 }
+
+-- Floating file picker
+hl.window_rule {
+	match = { class = "(hyprland-file-picker)" },
+	float = true,
+}
