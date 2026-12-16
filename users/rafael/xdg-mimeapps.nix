@@ -301,6 +301,10 @@ in
           "text/calendar"
           "text/x-vcard"
           "x-scheme-handler/mailto"
+          "x-scheme-handler/mid"
+          "x-scheme-handler/net.thunderbird"
+          "x-scheme-handler/webcal"
+          "x-scheme-handler/webcals"
         ]
     # LibreOffice Writer
     //
