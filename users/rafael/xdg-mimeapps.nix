@@ -11,7 +11,11 @@ in
         "org.kde.dolphin.desktop"
         "pcmanfm.desktop"
       ];
-      "x-scheme-handler/nxm" = [ "modorganizer2-nxm-handler.desktop" ];
+      "x-scheme-handler/nxm" = [
+        "modorganizer2-nxm-handler.desktop"
+        "mo2-nxm-handler.desktop"
+        "vortex-downloads-handler.desktop"
+      ];
       "x-scheme-handler/mw-matlab" = [ "mw-matlab.desktop" ];
       "x-scheme-handler/mw-simulink" = [ "mw-simulink.desktop" ];
       "x-scheme-handler/zoommtg" = [ "us.zoom.Zoom.desktop" ];
@@ -19,7 +23,6 @@ in
         "org.pwmt.zathura-pdf-mupdf.desktop"
         "org.pwmt.zathura.desktop"
       ];
-      "x-scheme-handler/unityhub" = [ "unityhub.desktop" ];
       "application/oxps" = [ "org.pwmt.zathura-pdf-mupdf.desktop" ];
       "x-scheme-handler/calibre" = [ "calibre-gui.desktop" ];
       "x-scheme-handler/discord" = [ "discord.desktop" ];
@@ -29,6 +32,30 @@ in
       "x-scheme-handler/heroic" = [ "com.heroicgameslauncher.hgl.desktop" ];
       "x-scheme-handler/qute" = [ "org.qutebrowser.qutebrowser.desktop" ];
       "x-scheme-handler/google-chrome" = [ "google-chrome.desktop" ];
+      "application/vnd.android.package-archive" = [ "waydroid.app.install.desktop" ];
+      "application/x-blender" = [ "blender.desktop" ];
+      "application/vnd.ms-htmlhelp" = [ "wine-extension-chm.desktop" ];
+      "application/winhlp" = [ "wine-extension-hlp.desktop" ];
+      "application/x-wine-extension-msp" = [ "wine-extension-msp.desktop" ];
+      "x-scheme-handler/claude-cli" = [ "claude-code-url-handler.desktop" ];
+      "x-scheme-handler/lmstudio" = [ "ai.elementlabs.lmstudio.desktop" ];
+      "x-scheme-handler/market" = [ "waydroid.market.desktop" ];
+      "x-scheme-handler/pttp" = [ "cisco-packet-tracer-ptsa-9.desktop" ];
+      "x-scheme-handler/rustdesk" = [ "rustdesk.desktop" ];
+      "x-scheme-handler/stremio" = [ "com.stremio.Stremio.desktop" ];
+      "x-scheme-handler/vintagestoryjoin" = [ "at.vintagestory.VintageStory-vintagestoryjoin.desktop" ];
+      "x-scheme-handler/vintagestorymodinstall" = [
+        "at.vintagestory.VintageStory-vintagestorymodinstall.desktop"
+      ];
+      "application/clarisworks" = [
+        "writer.desktop"
+        "calc.desktop"
+        "draw.desktop"
+      ];
+      "application/vnd.ms-works" = [
+        "writer.desktop"
+        "calc.desktop"
+      ];
     }
     # Web documents and browser links
     //
@@ -39,9 +66,13 @@ in
           "chromium-browser.desktop"
         ]
         [
+          "application/rdf+xml"
+          "application/rss+xml"
           "application/vnd.mozilla.xul+xml"
+          "application/x-extension-htm"
           "application/x-extension-html"
           "application/xhtml+xml"
+          "application/xhtml_xml"
           "text/html"
           "x-scheme-handler/http"
           "x-scheme-handler/https"
@@ -536,6 +567,7 @@ in
           "application/x-ms-dos-executable"
           "application/x-ms-shortcut"
           "application/x-msi"
+          "application/x-mswinurl"
         ]
     # Minecraft modpacks
     //
@@ -544,6 +576,7 @@ in
         [
           "application/x-modrinth-modpack+zip"
           "x-scheme-handler/curseforge"
+          "x-scheme-handler/modrinth"
           "x-scheme-handler/prismlauncher"
         ]
     # BitTorrent
@@ -570,6 +603,33 @@ in
           "x-scheme-handler/kitty"
           "x-scheme-handler/ssh"
         ]
+    # Cisco Packet Tracer
+    //
+      associate
+        [ "cisco-packet-tracer-9.desktop" ]
+        [
+          "application/x-pka"
+          "application/x-pks"
+          "application/x-pksz"
+          "application/x-pkt"
+          "application/x-pkz"
+        ]
+    # Unity Hub
+    //
+      associate
+        [ "unityhub.desktop" ]
+        [
+          "application/x-unityhub"
+          "x-scheme-handler/unityhub"
+        ]
+    # SQL source files
+    //
+      associate
+        [ "nvim.desktop" "nvim-qt.desktop" "dbeaver.desktop" ]
+        [
+          "application/sql"
+          "text/x-sql"
+        ]
     # Text and source code
     //
       associate
@@ -578,10 +638,14 @@ in
           "application/javascript"
           "application/json"
           "application/toml"
+          "application/x-extension-txt"
+          "application/x-httpd-php"
+          "application/x-latex"
           "application/x-python"
           "application/x-ruby"
           "application/x-sh"
           "application/x-shellscript"
+          "application/x-tex"
           "application/xml"
           "application/yaml"
           "text/css"
@@ -589,6 +653,8 @@ in
           "text/javascript"
           "text/markdown"
           "text/plain"
+          "text/vbscript"
+          "text/x-bibtex"
           "text/x-c"
           "text/x-c++"
           "text/x-c++hdr"
@@ -596,24 +662,35 @@ in
           "text/x-chdr"
           "text/x-cmake"
           "text/x-csrc"
+          "text/x-diff"
+          "text/x-dockerfile"
           "text/x-go"
           "text/x-haskell"
+          "text/x-ini"
           "text/x-java"
+          "text/x-kotlin"
           "text/x-literate-haskell"
+          "text/x-log"
           "text/x-lua"
           "text/x-makefile"
           "text/x-markdown"
           "text/x-moc"
+          "text/x-ms-regedit"
           "text/x-nix"
           "text/x-pascal"
+          "text/x-patch"
           "text/x-perl"
           "text/x-python"
           "text/x-ruby"
           "text/x-rust"
+          "text/x-scala"
           "text/x-script.python"
           "text/x-shellscript"
           "text/x-tcl"
           "text/x-tex"
+          "text/x-toml"
+          "text/x-typescript"
+          "text/x-yaml"
           "text/xml"
           "text/yaml"
         ];
