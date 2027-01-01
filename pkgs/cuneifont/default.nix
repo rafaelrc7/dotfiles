@@ -8,20 +8,25 @@ let
   baseURL = "https://smaw.de.dariah.eu/cuneifont/download";
   buildArchiveURL = timestamp: file: "https://web.archive.org/web/${timestamp}/${baseURL}/${file}";
 
+  buildURLs = timestamp: file: [
+    "https://hethport.net/cuneifont/download/${file}"
+    (buildArchiveURL timestamp file)
+  ];
+
   fetchttf =
-    { url, hash }:
+    { urls, hash }:
     fetchurl {
-      inherit url hash;
+      inherit urls hash;
       downloadToTemp = true;
       recursiveHash = true;
-      postFetch = "install -D $downloadedFile $out/" + baseNameOf url;
+      postFetch = "install -D $downloadedFile $out/" + baseNameOf (builtins.head urls);
     };
 
   fonts = {
     santakku = {
       version = "0-unstable-2026-07-07";
       src = fetchzip {
-        url = buildArchiveURL "20260707205635" "Santakku.zip";
+        urls = buildURLs "20260707205635" "Santakku.zip";
         hash = "sha256-eBmZT0rn6sew76Qgs+nOWJHQHehRcepLjeQDzS0gzqc=";
         stripRoot = false;
       };
@@ -35,7 +40,7 @@ let
     ullikummi = {
       version = "0-unstable-2026-07-07";
       src = fetchzip {
-        url = buildArchiveURL "20260707205659" "Ullikummi.zip";
+        urls = buildURLs "20260707205659" "Ullikummi.zip";
         hash = "sha256-RdJ/UgOXLfBNsNMnWVsJqcNgOeOTdcCs+GrEyB6qvkg=";
         stripRoot = false;
       };
@@ -49,7 +54,7 @@ let
     assurbanipal = {
       version = "0-unstable-2026-07-07";
       src = fetchttf {
-        url = buildArchiveURL "20260707205121" "Assurbanipal.ttf";
+        urls = buildURLs "20260707205121" "Assurbanipal.ttf";
         hash = "sha256-lpmYMpdgxrbRzZrRzF0MwfBhOtCeFwlqH3pJ+jRTU2I=";
       };
       phases = [
@@ -61,7 +66,7 @@ let
     esagil = {
       version = "0-unstable-2026-07-07";
       src = fetchttf {
-        url = buildArchiveURL "20260707205726" "Esagil.ttf";
+        urls = buildURLs "20260707205726" "Esagil.ttf";
         hash = "sha256-gbITTl+B+CMsyH+6gw6KpnNIb2h7nK02LuBq9I/WOLo=";
       };
       phases = [
@@ -73,7 +78,7 @@ let
     oldPersian = {
       version = "0-unstable-2026-07-07";
       src = fetchzip {
-        url = buildArchiveURL "20260707205748" "OldPersian.zip";
+        urls = buildURLs "20260707205748" "OldPersian.zip";
         hash = "sha256-0VlejElgsm/xDIFqF7LiQ/dOfTytDpXhFBOlo45wBw0=";
         stripRoot = false;
       };
