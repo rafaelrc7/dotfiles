@@ -22,6 +22,7 @@ in
       "application/pdf" = [
         "org.pwmt.zathura-pdf-mupdf.desktop"
         "org.pwmt.zathura.desktop"
+        "draw.desktop"
       ];
       "application/oxps" = [ "org.pwmt.zathura-pdf-mupdf.desktop" ];
       "x-scheme-handler/calibre" = [ "calibre-gui.desktop" ];
