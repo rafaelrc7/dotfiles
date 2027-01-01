@@ -13,6 +13,7 @@
         11470 # Stremio
         27015 # Steam
         43157 # qbittorrent
+        42420 # Vintage Story
       ];
       allowedUDPPorts = [
         4212 # VLC Remote
@@ -22,6 +23,7 @@
         20100 # Holdfast NaW
         27000 # Holdfast NaW
         8700 # Holdfast NaW
+        42420 # Vintage Story
       ];
     };
   };
