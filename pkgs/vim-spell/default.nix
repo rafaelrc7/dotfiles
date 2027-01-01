@@ -26,8 +26,11 @@ stdenv.mkDerivation {
     cp ${hunspellDicts.en-us}/share/hunspell/* .
     cp ${hunspellDicts.pt-br}/share/hunspell/* .
 
-    nvim -es -n --clean -c "mkspell! en en_GB en_US"
-    nvim -es -n --clean -c "mkspell! pt pt_BR"
+    nvim --headless -n --clean -V1 \
+      -c "mkspell! en en_GB en_US" -c "qa!"
+
+    nvim --headless -n --clean -V1 \
+      -c "mkspell! pt pt_BR" -c "qa!"
 
     runHook postBuild
   '';
