@@ -114,12 +114,30 @@ rec {
   '';
 
   prompt = /* zsh */ ''
-    autoload -Uz add-zsh-hook
+    autoload -Uz add-zsh-hook vcs_info
+    zstyle ':vcs_info:*:dotfiles-prompt:*' enable git
+    zstyle ':vcs_info:*:dotfiles-prompt:*' max-exports 3
+    zstyle ':vcs_info:git:dotfiles-prompt:*' check-for-changes true
+    zstyle ':vcs_info:git:dotfiles-prompt:*' stagedstr ' +'
+    zstyle ':vcs_info:git:dotfiles-prompt:*' unstagedstr ' *'
+    zstyle ':vcs_info:git:dotfiles-prompt:*' formats '%b' '%c' '%u'
+    zstyle ':vcs_info:git:dotfiles-prompt:*' actionformats '%b|%a' '%c' '%u'
 
     myprompt() {
-      [[ -v IN_NIX_SHELL ]] && PS1="%F{blue}(nix-sh) " || PS1=""
-      PS1="%B''${PS1}%(!.%F{red}root.%F{cyan}%n)%F{blue}@%F{cyan}%m%F{blue}:%F{cyan}%3~ %(!.%F{red}#.%F{green}$)%b%f "
-      RPROMPT="%(?..%B%F{red}<FAIL>%b %?)%f"
+      local prefix=""
+      [[ -n ''${SSH_CONNECTION:-} ]] && prefix+="%F{yellow}(ssh)%f "
+      [[ -v IN_NIX_SHELL ]] && prefix+="%F{blue}(nix-sh) "
+
+      vcs_info_msg_0_=""
+      vcs_info_msg_1_=""
+      vcs_info_msg_2_=""
+      vcs_info dotfiles-prompt
+      psvar[1]=$vcs_info_msg_0_
+      psvar[2]=$vcs_info_msg_1_
+      psvar[3]=$vcs_info_msg_2_
+
+      PS1="%B''${prefix}%(!.%F{red}root.%F{cyan}%n)%F{blue}@%F{cyan}%m%F{blue}:%F{cyan}%3~ %(!.%F{red}#.%F{green}$)%b%f "
+      RPROMPT="%1(V.%B%F{magenta}[%1v%F{green}%2v%F{red}%3v%F{magenta}]%b%f.)%(?..%1(V. .)%B%F{red}<FAIL>%b %?)%f"
     }
 
     add-zsh-hook precmd myprompt
