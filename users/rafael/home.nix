@@ -57,13 +57,7 @@ in
 
   home.sessionPath = [ "$HOME/.local/bin" ];
 
-  home.shellAliases = {
-    diff = "diff --color=auto";
-    dmesg = "dmesg --color=always";
-    grep = "grep --color=auto";
-    ip = "ip --color=auto";
-    ls = "ls --color=auto";
-    sudo = "sudo "; # Makes commands after sudo keep colour
+  home.shellAliases = (import ../../modules/common/zsh.nix { inherit pkgs; }).aliases // {
     matlab = "nix run gitlab:doronbehar/nix-matlab";
     nixsh = "nix shell";
     rm = "rm -I";
